@@ -69,6 +69,16 @@ launchctl load -w ~/Library/LaunchAgents/com.hardssh.ssh-askpass-mac.plist
 Restart your terminal app afterwards. An `ssh-agent` that already runs keeps the old environment until you log in again; macOS does not let you restart it with `launchctl`. Coming from the original app? Unload and remove `~/Library/LaunchAgents/at.zronek.lukas.ssh-askpass.plist` first.
 
 Skip this if only one program needs the dialog and sets `SSH_ASKPASS` in its own environment.
+[yausa agent](https://github.com/martinpaljak/pam-sudo-ssh/blob/main/README.macos) is one:
+it takes the dialog from `~/.yausa/config` and sets `SSH_ASKPASS_PROMPT` and
+`SSH_ASKPASS_TIMEOUT` itself, so with it the Launch Agent, and the session-wide
+`SSH_ASKPASS_REQUIRE=force` that comes with it, are not needed:
+
+```sh
+install -d -m 0700 ~/.yausa
+echo "SSHAskpass /Applications/SSHAskpass.app/Contents/MacOS/ssh-askpass" >> ~/.yausa/config
+brew services restart yausa
+```
 
 ## How it is launched
 

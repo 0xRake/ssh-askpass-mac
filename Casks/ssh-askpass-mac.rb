@@ -30,6 +30,9 @@ cask "ssh-askpass-mac" do
   ]
 
   caveats <<~EOS
+    With yausa agent, name it in ~/.yausa/config instead and skip the Launch Agent:
+      SSHAskpass #{appdir}/SSHAskpass.app/Contents/MacOS/ssh-askpass
+
     To set SSH_ASKPASS for the whole login session, load its Launch Agent:
       ln -s #{appdir}/SSHAskpass.app/Contents/Resources/com.hardssh.ssh-askpass-mac.plist ~/Library/LaunchAgents/
       launchctl load -w ~/Library/LaunchAgents/com.hardssh.ssh-askpass-mac.plist
